@@ -27,6 +27,7 @@ li span{color:var(--dim)}
 <h1>NOVA</h1>
 <p>Your own voice assistant for Android. Say “Wake up Nova” and start talking.</p>
 <a class="btn" id="dl">Download coming soon</a>
+<p id="count" hidden></p>
 <ul>
 <li><b>Wake word</b><span>Sleeps until you call. Train it with your voice.</span></li>
 <li><b>Malayalam</b><span>Listens and replies in Malayalam.</span></li>
@@ -38,6 +39,14 @@ li span{color:var(--dim)}
 <script>
 const LINK = "https://github.com/Albinmanoj1/novaapp/releases/latest/download/NOVA.apk"; // APK download page link
 if (LINK) { const a = document.getElementById("dl"); a.href = LINK; a.textContent = "Download NOVA"; }
+if (location.hash === "#stats") {
+  const el = document.getElementById("count");
+  el.hidden = false; el.textContent = "Loading…";
+  fetch("https://api.github.com/repos/Albinmanoj1/novaapp/releases?per_page=100")
+    .then(r => { if (!r.ok) throw 0; return r.json(); })
+    .then(list => { const n = list.flatMap(r => r.assets).filter(a => a.name.endsWith(".apk")).reduce((t, a) => t + a.download_count, 0); el.textContent = "Total downloads: " + n; })
+    .catch(() => { el.textContent = "Count not available right now. Try again later."; });
+}
 </script>
 </body>
 </html>
