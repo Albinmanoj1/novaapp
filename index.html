@@ -19,21 +19,41 @@ ul{list-style:none;padding:0;margin:3rem 0;text-align:left}
 li{padding:1rem 0;border-bottom:1px solid #ffffff22}
 li b{display:block}
 li span{color:var(--dim)}
+.welcome{margin:0 0 .75rem;font-size:1.25rem;font-weight:700;color:#ffd27a}
+h1,h2{background:linear-gradient(90deg,#6ee7ff,#8b8cff,#ff7ac6,#ffd27a);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font:700 1.4rem Unbounded,sans-serif;margin:3rem 0 0}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;margin:1rem 0}
+.btn{margin:0;border:0;font:700 1rem Manrope,sans-serif;cursor:pointer;background:linear-gradient(90deg,#3d82f6,#8b5cf6,#d946a6);box-shadow:0 8px 30px #8b5cf655}
+.alt{background:#ffffff14;border:1px solid #ffd27a88;box-shadow:none;color:#ffd27a}
+ul{margin-top:1rem}
+li{margin:.75rem 0;padding:1rem 1.25rem;border:1px solid #8b8cff44;border-radius:1rem;background:#ffffff0a}
+li b{color:#8fdcff}
 </style>
 </head>
 <body>
 <main>
 <div class="orb" aria-hidden="true"></div>
+<p class="welcome">Welcome! 👋</p>
 <h1>NOVA</h1>
 <p>Your own voice assistant for Android. Say “Wake up Nova” and start talking.</p>
+<div class="row">
 <a class="btn" id="dl">Download coming soon</a>
+<a class="btn alt" href="#features">See features</a>
+</div>
 <p id="count" hidden></p>
+<h2 id="features">Features</h2>
 <ul>
 <li><b>Wake word</b><span>Sleeps until you call. Train it with your voice.</span></li>
 <li><b>Malayalam</b><span>Listens and replies in Malayalam.</span></li>
 <li><b>Voice and chat</b><span>Talk to it, or type a command.</span></li>
 <li><b>Your style</b><span>Themes, colours and six orb designs.</span></li>
 </ul>
+<h2>Contact</h2>
+<p>Questions or ideas? Send a message.</p>
+<div class="row">
+<a class="btn" href="https://t.me/JohnDurjd" target="_blank" rel="noopener">Message on Telegram</a>
+<button class="btn alt" id="share" type="button">Share NOVA</button>
+</div>
 <p>Built by ALBIN</p>
 </main>
 <script>
@@ -47,6 +67,13 @@ if (location.hash === "#stats") {
     .then(list => { const n = list.flatMap(r => r.assets).filter(a => a.name.endsWith(".apk")).reduce((t, a) => t + a.download_count, 0); el.textContent = "Total downloads: " + n; })
     .catch(() => { el.textContent = "Count not available right now. Try again later."; });
 }
+document.getElementById("share").onclick = async e => {
+  const url = location.href.split("#")[0];
+  try {
+    if (navigator.share) await navigator.share({ title: "NOVA", url });
+    else { await navigator.clipboard.writeText(url); e.target.textContent = "Link copied"; }
+  } catch (err) {}
+};
 </script>
 </body>
 </html>
